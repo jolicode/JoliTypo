@@ -126,6 +126,15 @@ class SmartQuotes extends BaseOpenClosePair implements FixerInterface, LocaleAwa
             $this->nestedOpening = $nestedStyle['opening'] . $nestedStyle['openingSuffix'];
             $this->nestedClosing = $nestedStyle['closingPrefix'] . $nestedStyle['closing'];
         }
+
+        $short = Fixer::getLanguageFromLocale($locale);
+
+        switch ($short) {
+            case 'hr': case 'hu': case 'pl': case 'ro':
+                $this->closing = Fixer::RDQUO;
+
+                break;
+        }
     }
 
     public function setOpening(string $opening): void

@@ -137,13 +137,6 @@ class SmartQuotesTest extends TestCase
         $this->assertSame(Fixer::BDQUO . 'Hallo' . Fixer::LDQUO, $fixer->fix('"Hallo"'));
     }
 
-    public function testPolishQuoteStyle(): void
-    {
-        $fixer = new Fixer\SmartQuotes('pl');
-
-        $this->assertSame(Fixer::BDQUO . 'Cześć' . Fixer::LDQUO, $fixer->fix('"Cześć"'));
-    }
-
     public function testCzechQuoteStyle(): void
     {
         $fixer = new Fixer\SmartQuotes('cs');
@@ -151,25 +144,43 @@ class SmartQuotesTest extends TestCase
         $this->assertSame(Fixer::BDQUO . 'Ahoj' . Fixer::LDQUO, $fixer->fix('"Ahoj"'));
     }
 
-    public function testRomanianQuoteStyle(): void
+    public function testBulgarianQuoteStyle(): void
     {
-        $fixer = new Fixer\SmartQuotes('ro');
+        $fixer = new Fixer\SmartQuotes('bg');
 
-        $this->assertSame(Fixer::BDQUO . 'Bună' . Fixer::LDQUO, $fixer->fix('"Bună"'));
+        $this->assertSame(Fixer::BDQUO . 'Здравей' . Fixer::LDQUO, $fixer->fix('"Здравей"'));
+    }
+
+    // =========================================================================
+    // Modified German style: „…” (low-high right)
+    // =========================================================================
+
+    public function testCroatianQuoteStyle(): void
+    {
+        $fixer = new Fixer\SmartQuotes('hr');
+
+        $this->assertSame(Fixer::BDQUO . 'Bok' . Fixer::RDQUO, $fixer->fix('"Bok"'));
     }
 
     public function testHungarianQuoteStyle(): void
     {
         $fixer = new Fixer\SmartQuotes('hu');
 
-        $this->assertSame(Fixer::BDQUO . 'Szia' . Fixer::LDQUO, $fixer->fix('"Szia"'));
+        $this->assertSame(Fixer::BDQUO . 'Szia' . Fixer::RDQUO, $fixer->fix('"Szia"'));
     }
 
-    public function testBulgarianQuoteStyle(): void
+    public function testPolishQuoteStyle(): void
     {
-        $fixer = new Fixer\SmartQuotes('bg');
+        $fixer = new Fixer\SmartQuotes('pl');
 
-        $this->assertSame(Fixer::BDQUO . 'Здравей' . Fixer::LDQUO, $fixer->fix('"Здравей"'));
+        $this->assertSame(Fixer::BDQUO . 'Cześć' . Fixer::RDQUO, $fixer->fix('"Cześć"'));
+    }
+
+    public function testRomanianQuoteStyle(): void
+    {
+        $fixer = new Fixer\SmartQuotes('ro');
+
+        $this->assertSame(Fixer::BDQUO . 'Bună' . Fixer::RDQUO, $fixer->fix('"Bună"'));
     }
 
     // =========================================================================
