@@ -152,7 +152,7 @@ class SmartQuotesTest extends TestCase
     }
 
     // =========================================================================
-    // Modified German style: „…” (low-high right)
+    // Eastern style: „…” (low-high right)
     // =========================================================================
 
     public function testCroatianQuoteStyle(): void

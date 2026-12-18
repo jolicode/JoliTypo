@@ -30,12 +30,14 @@ final class LocaleConfig
      * QUOTE_STYLE_FRENCH: « … » (guillemets with non-breaking spaces)
      * QUOTE_STYLE_GUILLEMETS: «…» (guillemets without spaces)
      * QUOTE_STYLE_GERMAN: „…" (low-high double quotes)
+     * QUOTE_STYLE_EASTERN: „…” (low-high right double quotes)
      * QUOTE_STYLE_ENGLISH: "…" (curly double quotes)
      * QUOTE_STYLE_FINNISH: "…" (same closing quote on both sides)
      */
     public const string QUOTE_STYLE_FRENCH = 'french';
     public const string QUOTE_STYLE_GUILLEMETS = 'guillemets';
     public const string QUOTE_STYLE_GERMAN = 'german';
+    public const string QUOTE_STYLE_EASTERN = 'eastern';
     public const string QUOTE_STYLE_ENGLISH = 'english';
     public const string QUOTE_STYLE_FINNISH = 'finnish';
 
@@ -99,14 +101,18 @@ final class LocaleConfig
         'is' => self::QUOTE_STYLE_GERMAN, // Icelandic
         'lt' => self::QUOTE_STYLE_GERMAN, // Lithuanian
         'mk' => self::QUOTE_STYLE_GERMAN, // Macedonian
-        'ro' => self::QUOTE_STYLE_GERMAN, // Romanian
         'sk' => self::QUOTE_STYLE_GERMAN, // Slovak
         'sl' => self::QUOTE_STYLE_GERMAN, // Slovenian
-        'pl' => self::QUOTE_STYLE_GERMAN, // Polish
-        'hr' => self::QUOTE_STYLE_GERMAN, // Croatian
         'sr' => self::QUOTE_STYLE_GERMAN, // Serbian
         'bg' => self::QUOTE_STYLE_GERMAN, // Bulgarian
-        'hu' => self::QUOTE_STYLE_GERMAN, // Hungarian
+
+        // =====================================================================
+        // Eastern style: „…” (low-high right)
+        // =====================================================================
+        'hr' => self::QUOTE_STYLE_EASTERN, // Croatian
+        'hu' => self::QUOTE_STYLE_EASTERN, // Hungarian
+        'pl' => self::QUOTE_STYLE_EASTERN, // Polish
+        'ro' => self::QUOTE_STYLE_EASTERN, // Romanian
 
         // =====================================================================
         // English style: "…"
@@ -237,6 +243,7 @@ final class LocaleConfig
         self::QUOTE_STYLE_FRENCH => self::QUOTE_STYLE_SINGLE_GUILLEMETS,
         self::QUOTE_STYLE_GUILLEMETS => self::QUOTE_STYLE_SINGLE_GUILLEMETS,
         self::QUOTE_STYLE_GERMAN => self::QUOTE_STYLE_SINGLE_GERMAN,
+        self::QUOTE_STYLE_EASTERN => self::QUOTE_STYLE_SINGLE_GERMAN,
         self::QUOTE_STYLE_ENGLISH => self::QUOTE_STYLE_SINGLE_ENGLISH,
         self::QUOTE_STYLE_FINNISH => self::QUOTE_STYLE_SINGLE_FINNISH,
     ];
@@ -394,6 +401,12 @@ final class LocaleConfig
                 'opening' => Fixer::BDQUO,
                 'openingSuffix' => '',
                 'closing' => Fixer::LDQUO,
+                'closingPrefix' => '',
+            ],
+            self::QUOTE_STYLE_EASTERN => [
+                'opening' => Fixer::BDQUO,
+                'openingSuffix' => '',
+                'closing' => Fixer::RDQUO,
                 'closingPrefix' => '',
             ],
             self::QUOTE_STYLE_ENGLISH => [
