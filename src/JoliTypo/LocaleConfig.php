@@ -29,6 +29,7 @@ final class LocaleConfig
      *
      * QUOTE_STYLE_FRENCH: « … » (guillemets with non-breaking spaces)
      * QUOTE_STYLE_GUILLEMETS: «…» (guillemets without spaces)
+     * QUOTE_STYLE_REVERSED_GUILLEMETS: »…« (reversed guillemets without spaces)
      * QUOTE_STYLE_GERMAN: „…" (low-high double quotes)
      * QUOTE_STYLE_EASTERN: „…” (low-high right double quotes)
      * QUOTE_STYLE_ENGLISH: "…" (curly double quotes)
@@ -36,6 +37,7 @@ final class LocaleConfig
      */
     public const string QUOTE_STYLE_FRENCH = 'french';
     public const string QUOTE_STYLE_GUILLEMETS = 'guillemets';
+    public const string QUOTE_STYLE_REVERSED_GUILLEMETS = 'reversed_guillemets';
     public const string QUOTE_STYLE_GERMAN = 'german';
     public const string QUOTE_STYLE_EASTERN = 'eastern';
     public const string QUOTE_STYLE_ENGLISH = 'english';
@@ -168,10 +170,15 @@ final class LocaleConfig
         'uk' => self::QUOTE_STYLE_GERMAN, // Ukrainian
 
         // =====================================================================
-        // Guillemets «…» inside German quotes
+        // Guillemets «…» inside Eastern quotes
         // =====================================================================
-        'pl' => self::QUOTE_STYLE_GUILLEMETS, // Polish
         'ro' => self::QUOTE_STYLE_GUILLEMETS, // Romanian
+
+        // =====================================================================
+        // Reversed guillemets »…« inside Eastern quotes
+        // =====================================================================
+        'hu' => self::QUOTE_STYLE_REVERSED_GUILLEMETS, // Hungarian
+        'pl' => self::QUOTE_STYLE_REVERSED_GUILLEMETS, // Polish
 
         // Specific locale overrides (lowercase for normalization)
         'pt_br' => self::QUOTE_STYLE_SINGLE_ENGLISH, // Brazilian Portuguese: ‘…’ inside “…”
@@ -395,6 +402,12 @@ final class LocaleConfig
                 'opening' => Fixer::LAQUO,
                 'openingSuffix' => '',
                 'closing' => Fixer::RAQUO,
+                'closingPrefix' => '',
+            ],
+            self::QUOTE_STYLE_REVERSED_GUILLEMETS => [
+                'opening' => Fixer::RAQUO,
+                'openingSuffix' => '',
+                'closing' => Fixer::LAQUO,
                 'closingPrefix' => '',
             ],
             self::QUOTE_STYLE_GERMAN => [
