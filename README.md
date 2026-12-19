@@ -362,7 +362,8 @@ JoliTypo supports locale-specific rules for spacing before punctuation and quota
 | de_CH | NO | «text» | ‹text› |
 | en_* | NO | “text” | ‘text’ |
 | es_*, it_*, pt_* | NO | «text» | “text” |
-| pl_*, cs_*, sk_*, hu_*, ro_*, bg_* | NO | „text“ | ‚text‘ (pl_*, ro_*: «text») |
+| cs_*, sk_*, bg_* | NO | „text“ | ‚text‘ |
+| pl_*, ro_*, hu_*, hr_* | NO | „text” | »text« (ro_*: «text», hr_*: ‘text’) |
 | ru_*, uk_*, be_* | NO | «text» | „text“ |
 | sv_*, fi_* | NO | "text" | ’text’ |
 | nl_*, tr_* | NO | "text" | ‘text’ |
