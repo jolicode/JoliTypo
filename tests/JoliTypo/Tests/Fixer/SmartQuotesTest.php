@@ -411,7 +411,7 @@ class SmartQuotesTest extends TestCase
         $this->assertSame(Fixer::RAQUO . 'Szia' . Fixer::LAQUO, $fixer->fix("'Szia'"));
 
         $fixer->setLocale('hr');
-        $this->assertSame(Fixer::SBQUO . 'Bok' . Fixer::LSQUO, $fixer->fix("'Bok'"));
+        $this->assertSame(Fixer::LSQUO . 'Bok' . Fixer::RSQUO, $fixer->fix("'Bok'"));
 
         $fixer->setLocale('fi');
         $this->assertSame(Fixer::RSQUO . 'Hei' . Fixer::RSQUO, $fixer->fix("'Hei'"));

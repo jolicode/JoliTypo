@@ -180,6 +180,11 @@ final class LocaleConfig
         'hu' => self::QUOTE_STYLE_REVERSED_GUILLEMETS, // Hungarian
         'pl' => self::QUOTE_STYLE_REVERSED_GUILLEMETS, // Polish
 
+        // =====================================================================
+        // English single quotes ‘…’ inside Eastern quotes
+        // =====================================================================
+        'hr' => self::QUOTE_STYLE_SINGLE_ENGLISH, // Croatian
+
         // Specific locale overrides (lowercase for normalization)
         'pt_br' => self::QUOTE_STYLE_SINGLE_ENGLISH, // Brazilian Portuguese: ‘…’ inside “…”
     ];

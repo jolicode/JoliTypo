@@ -230,7 +230,7 @@ class LocaleConfigTest extends TestCase
         $this->assertSame(LocaleConfig::QUOTE_STYLE_GERMAN, LocaleConfig::getNestedQuotationStyleType('uk_UA'));
         $this->assertSame(LocaleConfig::QUOTE_STYLE_REVERSED_GUILLEMETS, LocaleConfig::getNestedQuotationStyleType('pl'));
         $this->assertSame(LocaleConfig::QUOTE_STYLE_REVERSED_GUILLEMETS, LocaleConfig::getNestedQuotationStyleType('hu_HU'));
-        $this->assertSame(LocaleConfig::QUOTE_STYLE_SINGLE_GERMAN, LocaleConfig::getNestedQuotationStyleType('hr'));
+        $this->assertSame(LocaleConfig::QUOTE_STYLE_SINGLE_ENGLISH, LocaleConfig::getNestedQuotationStyleType('hr'));
         $this->assertSame(LocaleConfig::QUOTE_STYLE_GUILLEMETS, LocaleConfig::getNestedQuotationStyleType('ro_RO'));
     }
 
