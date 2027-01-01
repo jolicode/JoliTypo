@@ -20,7 +20,7 @@ jobs:
                 persist-credentials: false
 
             - name: Set up PHP
-              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+              uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
               with:
                   php-version: "8.4"
 
@@ -33,7 +33,7 @@ jobs:
 
             # And the runtime token and URLs of GitHub Actions, that only actions get
             - name: Expose the GitHub runtime
-              uses: crazy-max/ghaction-github-runtime@04d248b84655b509d8c44dc1d6f990c879747487 # v4.0.0
+              uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5 # v4.1.0
 
             - name: Build
               run: castor website:wasm:build --set '*.cache-from=type=gha' --set '*.cache-to=type=gha,mode=max,ignore-error=true'
@@ -45,7 +45,7 @@ jobs:
 
             - name: Upload Artifact
               if: github.event_name == 'push'
-              uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+              uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
               with:
                   path: "website/public"
 
